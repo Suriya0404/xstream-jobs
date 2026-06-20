@@ -1,0 +1,15 @@
+# Flink cluster and job-level defaults.
+# These values are read by the UI backend when submitting jobs via the SQL Gateway.
+
+cluster:
+  jobmanager_url: http://localhost:8082
+  sql_gateway_url: http://localhost:8083
+  parallelism: 4
+  checkpointing_interval_ms: 10000
+  state_backend: rocksdb
+  checkpoint_dir: file:///opt/flink/checkpoints
+
+resources:
+  jobmanager_memory: 1600m
+  taskmanager_memory: 1728m
+  taskmanager_slots: 4

@@ -1,0 +1,27 @@
+# Connection config for all data connectors used by Flink jobs.
+# The UI repo reads jobs_repo.path from its config.yaml and writes
+# generated job files here. Override sensitive values via env vars.
+
+kafka:
+  bootstrap_servers: localhost:9092
+  schema_registry_url: http://localhost:8081
+  consumer_group: xstream-flink
+  auto_offset_reset: earliest
+
+scylladb:
+  contact_points:
+    - localhost
+  port: 9042
+  keyspace: xstream
+  username: ""          # override: SCYLLADB_USERNAME
+  password: ""          # override: SCYLLADB_PASSWORD
+  datacenter: datacenter1
+
+clickhouse:
+  host: localhost
+  port: 9000
+  http_port: 8123
+  database: xstream
+  user: default
+  password: ""          # override: CLICKHOUSE_PASSWORD
+  jdbc_url: "jdbc:clickhouse://localhost:9000/xstream"

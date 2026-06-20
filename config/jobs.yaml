@@ -1,0 +1,15 @@
+# Per-pipeline job submission defaults.
+# Generated job files in flink-jobs/ inherit these unless overridden.
+
+defaults:
+  restart_strategy: fixed-delay
+  restart_attempts: 3
+  restart_delay_s: 10
+  idle_state_retention_min: 60
+  watermark_idle_ms: 5000
+
+# Map pipeline name → submission overrides (optional)
+# pipelines:
+#   my-pipeline:
+#     parallelism: 8
+#     checkpointing_interval_ms: 5000
